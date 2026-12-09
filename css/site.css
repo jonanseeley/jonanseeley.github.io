@@ -4,7 +4,7 @@
    2. Layout
    3. Navigation
    4. Home
-   5. Content pages (about, projects, apps, 3d printing)
+   5. Content pages (about, projects, web tools, 3d printing)
    6. Project write-ups
    7. Images
    8. Gallery + modal
@@ -172,7 +172,7 @@ img {
   font-weight: 200;
 }
 
-/* One entry in a list of projects, apps or prints */
+/* One entry in a list of projects, web tools or prints */
 .entry h2 {
   padding-top: 30px;
   font-size: 2em;
