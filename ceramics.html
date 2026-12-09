@@ -1,143 +1,44 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>Ceramics - Jonan Seeley</title>
-    <meta charset="utf-8"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jonan Seeley | Ceramics</title>
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:200,300,400" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="main.css">
-    <link rel="stylesheet" type="text/css" href="gallery.css">
-    <link rel="shortcut icon" type="image/png" href="icons/favicon.png"/>
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="icon" type="image/png" href="icons/favicon.png">
   </head>
   <body>
-    <div class="page">
+    <main class="page">
+      <div class="content">
         <ul class="nav">
-            <li><a href="index.html">home</a></li>
-            <li><a href="about.html">about</a></li>
-            <li><a href="projects.html">projects</a></li>
-            <li><a href="3d-printing.html">3d printing</a></li>
-            <li><a href="ceramics.html">ceramics</a></li>
-            <li><a href="Jonan Seeley Resume.pdf">resume</a></li>
+          <li><a href="index.html">home</a></li>
+          <li><a href="about.html">about</a></li>
+          <li><a href="projects.html">projects</a></li>
+          <li><a href="apps.html">apps</a></li>
+          <li><a href="3d-printing.html">3d printing</a></li>
+          <li><a href="ceramics.html" aria-current="page">ceramics</a></li>
+          <li><a href="jonan-seeley-resume.pdf">resume</a></li>
         </ul>
-      <div class="bio">
-        <h2>Ceramics Gallery</h2>
+        <h1 class="gallery-title">Ceramics Gallery</h1>
       </div>
 
-      <div class="gallery">
-        <script>
-          // List all your image filenames here
-          const images = [
-            'thumb0',
-            'thumb1',
-            'thumb2',
-            'plate',
-            'planter3',
-            'planter4',
-            'planter0',
-            'planter1',
-            'planter2',
-            'planter5',
-            'bowl0',
-            'bowl1',
-            'bowl2',
-            'bowl3',
-            'bowl_black',
-            'bowl_black0',
-            'bowl_black1',
-            'bowl_blue',
-            'bowl_bw0',
-            'bowl_bw1',
-            'bowl_green0',
-            'bowl_green1',
-            'bowl_green2',
-            'bowl_light_green',
-            'bowl_purple',
-            'meedur_front',
-            'meedur_back',
-            'cup',
-            'mug0',
-            'mug1',
-            'mug2',
-            'mug3',
-            'mug4',
-            'spoon_rest',
-            'holder0',
-            'holder1',
-          ];
+      <div class="gallery" id="gallery"></div>
 
-          // Generate gallery items
-          images.forEach((image, index) => {
-            document.write(`
-              <div class="gallery-item">
-                <img src="ceramics/${image}.JPG" 
-                     alt="Ceramic piece ${index + 1}" 
-                     onclick="openModal(this.src)">
-              </div>
-            `);
-          });
-        </script>
+      <div class="modal" id="image-modal">
+        <img class="modal-image" id="modal-image" alt="">
+        <button type="button" class="close" aria-label="Close">&times;</button>
+        <button type="button" class="modal-nav prev" aria-label="Previous">&#10094;</button>
+        <button type="button" class="modal-nav next" aria-label="Next">&#10095;</button>
       </div>
-
-      <!-- Modal for enlarged images -->
-      <div id="imageModal" class="modal">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <span class="nav-btn prev" onclick="changeImage(-1)">&#10094;</span>
-        <span class="nav-btn next" onclick="changeImage(1)">&#10095;</span>
-        <img id="modalImage" class="modal-content">
-      </div>
-
-      <footer>
-        <ul class="icons">
-          <li><a href="mailto:jonan.seeley@gmail.com"><img src="icons/mail.png"/></a></li>
-          <li><a href="https://github.com/jonanseeley/"><img src="icons/github.png"/></a></li>
-          <li><a href="https://www.linkedin.com/in/jonan-seeley/"><img src="icons/linkedin.png"/></a></li>
-        </ul>
-      </footer>
-    </div>
-
-    <script>
-      let currentImageIndex = 0;
-      let touchStartX = 0;
-      let touchEndX = 0;
-
-      function openModal(imgSrc) {
-        const modal = document.getElementById("imageModal");
-        const modalImg = document.getElementById("modalImage");
-        modal.style.display = "block";
-        modalImg.src = imgSrc;
-        // Update currentImageIndex based on the opened image
-        currentImageIndex = images.findIndex(img => imgSrc.includes(img));
-      }
-
-      function changeImage(direction) {
-        currentImageIndex = (currentImageIndex + direction + images.length) % images.length;
-        const modalImg = document.getElementById("modalImage");
-        modalImg.src = `ceramics/${images[currentImageIndex]}.JPG`;
-      }
-
-      function closeModal() {
-        document.getElementById("imageModal").style.display = "none";
-      }
-
-      // Add these new touch event listeners
-      document.getElementById("imageModal").addEventListener('touchstart', function(e) {
-          touchStartX = e.changedTouches[0].screenX;
-      }, false);
-
-      document.getElementById("imageModal").addEventListener('touchend', function(e) {
-          touchEndX = e.changedTouches[0].screenX;
-          handleSwipe();
-      }, false);
-
-      function handleSwipe() {
-          const swipeThreshold = 50; // minimum distance for a swipe
-          const swipeDistance = touchEndX - touchStartX;
-          
-          if (Math.abs(swipeDistance) > swipeThreshold) {
-              // Negative distance means swipe left (next image)
-              // Positive distance means swipe right (previous image)
-              changeImage(swipeDistance > 0 ? -1 : 1);
-          }
-      }
-    </script>
+    </main>
+    <footer>
+      <ul>
+        <li><a href="mailto:jonan.seeley@gmail.com"><img src="icons/mail.png" alt="Email"></a></li>
+        <li><a href="https://github.com/jonanseeley/"><img src="icons/github.png" alt="GitHub"></a></li>
+        <li><a href="https://www.linkedin.com/in/jonan-seeley/"><img src="icons/linkedin.png" alt="LinkedIn"></a></li>
+      </ul>
+    </footer>
+    <script src="js/ceramics.js"></script>
   </body>
-</html> 
+</html>
