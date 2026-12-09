@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jonan Seeley | Projects - Scrabble Wordlist Getter</title>
-    <meta charset="utf-8"/>
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:200,300,400" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="projects.css">
-    <link rel="shortcut icon" type="image/png" href="../icons/favicon.png"/>
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="icon" type="image/png" href="../icons/favicon.png">
   </head>
   <body>
-    <div class="page">
-      <div class="project">
-        <ul>
+    <main class="page">
+      <article class="content article">
+        <ul class="nav">
           <li><a href="../index.html">home</a></li>
           <li><a href="../about.html">about</a></li>
           <li><a href="../projects.html">projects</a></li>
+          <li><a href="../apps.html">apps</a></li>
           <li><a href="../3d-printing.html">3d printing</a></li>
+          <li><a href="../ceramics.html">ceramics</a></li>
           <li><a href="../Jonan Seeley Resume.pdf">resume</a></li>
         </ul>
         <h1>Scrabble Wordlist Getter</h1>
@@ -22,13 +25,13 @@
         <p>&emsp;&emsp;Luckily for me, they allow you to also to search for words beginning with some prefix.  If you enter a single letter, they will provide a list of all the words beginning with that letter.  As long as I could enter each of the 26 letters in the English alphabet into the search bar and scrape the resulting pages, I was going to be home free.</p>
         <p>&emsp;&emsp;Only a small hurdle stood in my way.  If I downloaded the page I was returned immediately, it would only return a little under 1000 words for "a" after passing it through my scraping script even though there were clearly more than that many words starting with "a".  Why was that?  It turns out that the page would split up the words by their length, and if there were more than 75 words for a certain length, they would require you to press a button to show all the words.  I wrote a couple lines of Javascript to grab all of those buttons and simulate a click on them.  After that, I was able to go to each of the 26 "starts with" pages, download them, and pass them into my scraping script to get a raw text word list.</p>
         <p>&emsp;&emsp;If you want the word list or to view the source code, you can find those <a href="https://github.com/jonanseeley/general-knowledge-quiz">here</a>.</p>
-      </div>
-    </div>
+      </article>
+    </main>
     <footer>
-      <ul class="icons">
-        <li><a href="mailto:jonan.seeley@gmail.com"><img src="../icons/mail.png"/></a></li>
-        <li><a href="https://github.com/jonanseeley/"><img src="../icons/github.png"/></a></li>
-        <li><a href="https://www.linkedin.com/in/jonan-seeley-108644161/"><img src="../icons/linkedin.png"/></a></li>
+      <ul>
+        <li><a href="mailto:jonan.seeley@gmail.com"><img src="../icons/mail.png" alt="Email"></a></li>
+        <li><a href="https://github.com/jonanseeley/"><img src="../icons/github.png" alt="GitHub"></a></li>
+        <li><a href="https://www.linkedin.com/in/jonan-seeley/"><img src="../icons/linkedin.png" alt="LinkedIn"></a></li>
       </ul>
     </footer>
   </body>

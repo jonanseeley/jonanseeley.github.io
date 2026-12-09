@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jonan Seeley | Projects - triviaBot</title>
-    <meta charset="utf-8"/>
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:200,300,400" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="projects.css">
-    <link rel="shortcut icon" type="image/png" href="../icons/favicon.png"/>
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="icon" type="image/png" href="../icons/favicon.png">
   </head>
   <body>
-    <div class="page">
-      <div class="project">
-        <ul>
+    <main class="page">
+      <article class="content article">
+        <ul class="nav">
           <li><a href="../index.html">home</a></li>
           <li><a href="../about.html">about</a></li>
           <li><a href="../projects.html">projects</a></li>
+          <li><a href="../apps.html">apps</a></li>
           <li><a href="../3d-printing.html">3d printing</a></li>
+          <li><a href="../ceramics.html">ceramics</a></li>
           <li><a href="../Jonan Seeley Resume.pdf">resume</a></li>
         </ul>
         <h1>triviaBot</h1>
@@ -25,23 +28,25 @@
         <p>&emsp;&emsp;I thought about writing the script such that it would first make a search with the question as the query and then search through the results to find the frequencies of each of the answers in the results.  However, I realized that it would probably be easier to make separate queries with each of the answers and then look at the number of results Google returned as a form of a "confidence level."</p>
         <p>&emsp;&emsp;I then started writing the part of the script that would process the text from the HQ Trivia screenshots ao that I could build the queries I would make to Google.  While Google's Cloud Vision API is wonderful and leagues ahead of anything else I could find, it's a paid resource and I didn't care to set up a trial account for something I wasn't going to be using long-term.</p>
         <p>&emsp;&emsp;Instead, I opted to use <a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a>, an open-source OCR Engine.  As I would soon find out, the recognition prvided by Tesseract isn't the best, but one can't complain for open-source software.  Either way, Tesseract has a very convenient interface for python called <a href="https://pypi.org/project/pytesseract/">pytesseract</a>.  However, to get Tesseract to recognize the text in the images with any sort of regularity, a fair amount of preprocessing was required.</p>
-        <img id=screech src="img/tb-screech.png" />
-        <img id=post src="img/tb-post.png" />
+        <div class="img-pair">
+          <img src="img/tb-screech.png" alt="">
+          <img src="img/tb-post.png" alt="">
+        </div>
         <p>&emsp;&emsp;With this preprocessing (and a bit of cropping), Tesseract is able to fairly consistenly recognize the question text and answer text.  My script would then build the appropriate Google queries, make the searches, and compile the results.  Since this isn't meant to directly act as a bot (despite the name I gave it), the user would have to manually input the answer after the program gave it to them.</p>
-        <img id=screech-res src="img/tb-screech-res.png" />
+        <img class="img-wide" src="img/tb-screech-res.png" alt="">
         <p>&emsp;&emsp;It might seem irresponsible to release the source code to this project considering that other people using it would likely be using it for cheating.  However, there are a few bugs with the current version of the google module I used that needed to be fixed before the script would work.  Additionally, the team behind HQ Trivia is clearly aware about potential hackers, so they've disabled screen mirroring on recent versions of the app.  Since that's pretty much the only way someone would be able to get images with enough quality for the script to work, it's practically worthless.</p>
         <p>&emsp;&emsp;Not to mention that finding answers with this method is far from infalliable, as demonstrated with this example. (<i>The correct answer in this case is "safer milk," a la Louis Pasteur</i>).</p>
-        <div id="img-wrap">
-          <img id=pasteur src="img/tb-pasteur.png" />
-          <img id=pasteur-res src="img/tb-pasteur-res.png" />
+        <div class="img-pair">
+          <img src="img/tb-pasteur.png" alt="">
+          <img src="img/tb-pasteur-res.png" alt="">
         </div>
-      </div>
-    </div>
+      </article>
+    </main>
     <footer>
-      <ul class="icons">
-        <li><a href="mailto:jonan.seeley@gmail.com"><img src="../icons/mail.png"/></a></li>
-        <li><a href="https://github.com/jonanseeley/"><img src="../icons/github.png"/></a></li>
-        <li><a href="https://www.linkedin.com/in/jonan-seeley-108644161/"><img src="../icons/linkedin.png"/></a></li>
+      <ul>
+        <li><a href="mailto:jonan.seeley@gmail.com"><img src="../icons/mail.png" alt="Email"></a></li>
+        <li><a href="https://github.com/jonanseeley/"><img src="../icons/github.png" alt="GitHub"></a></li>
+        <li><a href="https://www.linkedin.com/in/jonan-seeley/"><img src="../icons/linkedin.png" alt="LinkedIn"></a></li>
       </ul>
     </footer>
   </body>

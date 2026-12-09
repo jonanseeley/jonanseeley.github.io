@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jonan Seeley | Projects - txtToLaTeX</title>
-    <meta charset="utf-8"/>
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:200,300,400" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="projects.css">
-    <link rel="shortcut icon" type="image/png" href="../icons/favicon.png"/>
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="icon" type="image/png" href="../icons/favicon.png">
   </head>
   <body>
-    <div class="page">
-      <div class="project">
-        <ul>
+    <main class="page">
+      <article class="content article">
+        <ul class="nav">
           <li><a href="../index.html">home</a></li>
           <li><a href="../about.html">about</a></li>
           <li><a href="../projects.html">projects</a></li>
+          <li><a href="../apps.html">apps</a></li>
           <li><a href="../3d-printing.html">3d printing</a></li>
+          <li><a href="../ceramics.html">ceramics</a></li>
           <li><a href="../Jonan Seeley Resume.pdf">resume</a></li>
         </ul>
         <h1>txtToLaTeX</h1>
@@ -22,17 +25,17 @@
         <p>&emsp;&emsp;While I know that studies have shown that people tend to retain information more poorly when they take notes using a computer compared to taking notes via the more classic pen and paper, I had to choose between better retention of the information I was able to write down and missing information or retaining all the information more poorly but having a full set of notes to look back on.  Given that I'm writing this post, you can probably assume which choice I made.</p>
         <p>&emsp;&emsp;While I was more than happy to take notes using my computer since I enjoy typing, I wanted to use Vim in order to practice using the editor and since Microsoft Word has failed me more times than I'd like to remember.  While writing notes in a simple .txt file would be easiest, it surely wasn't the prettiest or easiest to read during review.  I had been using LaTeX recently so I tried my hand at directly writing LaTeX code during lecture.  Evidently, I realized that probably wasn't the best idea and decided to just write everything in text files with tabs to denote where a normal outline would indent.</p>
         <p>&emsp;&emsp;At this point, I realized I could just write a Python script to transform the notes I was taking into pretty LaTeX code.  So that's exactly what I did.</p>
-        <img id="iterm" src="img/txt-iterm.png" />
+        <img class="img-wide" src="img/txt-iterm.png" alt="">
         <p>&emsp;&emsp;The above text document may be filled with information, but at least I find it very annoying to read, and I probably wouldn't want to be looking through a bunch of text files while reviewing.  So instead, after processing the file through txtToLaTeX, it looks much more presentable.</p>
-        <img id="pdf" src="img/txt-pdf.png" />
+        <img class="img-wide" src="img/txt-pdf.png" alt="">
         <p>&emsp;&emsp;You can find the source code to this project at <a href="https://github.com/jonanseeley/txtToLatex">this GitHub link</a>.  If you have improvements to make, feel free to contribute.</p>
-      </div>
-    </div>
+      </article>
+    </main>
     <footer>
-      <ul class="icons">
-        <li><a href="mailto:jonan.seeley@gmail.com"><img src="../icons/mail.png"/></a></li>
-        <li><a href="https://github.com/jonanseeley/"><img src="../icons/github.png"/></a></li>
-        <li><a href="https://www.linkedin.com/in/jonan-seeley-108644161/"><img src="../icons/linkedin.png"/></a></li>
+      <ul>
+        <li><a href="mailto:jonan.seeley@gmail.com"><img src="../icons/mail.png" alt="Email"></a></li>
+        <li><a href="https://github.com/jonanseeley/"><img src="../icons/github.png" alt="GitHub"></a></li>
+        <li><a href="https://www.linkedin.com/in/jonan-seeley/"><img src="../icons/linkedin.png" alt="LinkedIn"></a></li>
       </ul>
     </footer>
   </body>
